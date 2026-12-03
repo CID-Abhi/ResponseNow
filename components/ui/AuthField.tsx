@@ -1,14 +1,22 @@
-import { forestTheme } from "@/constants/theme";
 import { Ionicons } from "@expo/vector-icons";
 import React from "react";
 import {
-  Text,
+  StyleSheet,
   TextInput,
-  TextInputProps,
   TouchableOpacity,
   View,
-  ViewStyle,
+  type TextInputProps,
+  type ViewStyle,
 } from "react-native";
+import {
+  colors,
+  fonts,
+  fontSizes,
+  radius,
+  sizes,
+  spacing,
+} from "@/constants/theme";
+import { Text } from "./Text";
 
 type Props = TextInputProps & {
   label: string;
@@ -27,55 +35,59 @@ export default function AuthField({
   ...props
 }: Props) {
   return (
-    <View style={[{ marginBottom: 16 }, containerStyle]}>
-      <Text
-        style={{
-          marginBottom: 8,
-          color: forestTheme.text,
-          fontSize: 14,
-          fontWeight: "700",
-        }}
-      >
+    <View style={[styles.wrapper, containerStyle]}>
+      <Text variant="label" style={styles.label}>
         {label}
       </Text>
 
-      <View
-        style={{
-          flexDirection: "row",
-          alignItems: "center",
-          height: 54,
-          borderWidth: 1,
-          borderColor: forestTheme.border,
-          borderRadius: 18,
-          paddingHorizontal: 14,
-          backgroundColor: forestTheme.white,
-        }}
-      >
+      <View style={styles.fieldRow}>
         {leftIcon ? (
           <Ionicons
             name={leftIcon}
-            size={20}
-            color={forestTheme.textLight}
-            style={{ marginRight: 10 }}
+            size={sizes.iconMd}
+            color={colors.textMuted}
+            style={styles.leftIcon}
           />
         ) : null}
 
         <TextInput
-          placeholderTextColor={forestTheme.textLight}
-          style={{
-            flex: 1,
-            color: forestTheme.text,
-            fontSize: 15,
-          }}
+          placeholderTextColor={colors.textMuted}
+          style={styles.input}
           {...props}
         />
 
         {rightIcon ? (
           <TouchableOpacity onPress={onRightIconPress} activeOpacity={0.7}>
-            <Ionicons name={rightIcon} size={20} color={forestTheme.textLight} />
+            <Ionicons
+              name={rightIcon}
+              size={sizes.iconMd}
+              color={colors.textMuted}
+            />
           </TouchableOpacity>
         ) : null}
       </View>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  wrapper: { marginBottom: spacing.md },
+  label: { marginBottom: spacing.sm },
+  fieldRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    minHeight: sizes.touchTarget,
+    borderWidth: sizes.borderThin,
+    borderColor: colors.border,
+    borderRadius: radius.input,
+    paddingHorizontal: spacing.md,
+    backgroundColor: colors.surface,
+  },
+  leftIcon: { marginRight: spacing.sm },
+  input: {
+    flex: 1,
+    color: colors.text,
+    fontSize: fontSizes.md,
+    fontFamily: fonts.en.regular,
+  },
+});

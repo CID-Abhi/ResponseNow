@@ -1,11 +1,15 @@
 import { Redirect } from "expo-router";
-
-const isLoggedIn = false;
+import { View } from "react-native";
+import { colors } from "@/constants/theme";
+import { useAuthStore } from "@/store/authStore";
 
 export default function Index() {
-  return isLoggedIn ? (
-    <Redirect href="/(user)/dashboard" />
-  ) : (
-    <Redirect href="/signin" />
-  );
+  const isHydrated = useAuthStore((state) => state.isHydrated);
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+
+  if (!isHydrated) {
+    return <View style={{ flex: 1, backgroundColor: colors.navy }} />;
+  }
+
+  return <Redirect href={isAuthenticated ? "/(tabs)" : "/(auth)/signin"} />;
 }

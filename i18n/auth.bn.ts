@@ -1,0 +1,37 @@
+import type { authEn } from "./auth.en";
+
+export type AuthTranslationKey = keyof typeof authEn;
+
+export const authBn: Record<AuthTranslationKey, string> = {
+  "auth.welcomeHeading": "Response Bengal-এ স্বাগতম",
+  "auth.signInSubtitle": "আপনার ইমেইল দিয়ে সাইন ইন করুন। আমরা ৬-অঙ্কের কোড পাঠাব।",
+  "auth.emailLabel": "ইমেইল ঠিকানা",
+  "auth.emailPlaceholder": "you@example.com",
+  "auth.continue": "এগিয়ে যান",
+  "auth.sendingCode": "কোড পাঠানো হচ্ছে...",
+  "auth.reassurance": "আমরা কেবল সাইন ইন করার জন্য আপনার ইমেইল ব্যবহার করি।",
+  "auth.legalPrefix": "এগিয়ে যাওয়ার মাধ্যমে আপনি ",
+  "auth.terms": "শর্তাবলী",
+  "auth.legalAnd": " এবং ",
+  "auth.privacy": "গোপনীয়তা নীতি",
+  "auth.legalSuffix": " মেনে নিচ্ছেন।",
+  "auth.enterCode": "কোড লিখুন",
+  "auth.sentCodePrefix": "আমরা ৬-অঙ্কের কোড পাঠিয়েছি ",
+  "auth.verify": "যাচাই করুন",
+  "auth.verifying": "যাচাই হচ্ছে...",
+  "auth.otpGroupA11y": "৬ সংখ্যার কোড",
+  "auth.didntGetIt": "কোড পাননি?",
+  "auth.resendInClock": "{{time}} পর আবার পাঠান",
+  "auth.newCodeSent": "নতুন কোড পাঠানো হয়েছে",
+  "auth.spamHint": "আপনার স্প্যাম ফোল্ডার দেখুন।",
+  "auth.termsTitle": "সেবার শর্তাবলী",
+  "auth.privacyTitle": "গোপনীয়তা নীতি",
+  "auth.legalPlaceholder": "সম্পূর্ণ আইনি শর্তাবলী ও গোপনীয়তা নীতি এখানে প্রকাশিত হবে।",
+  "auth.errCooldown": "আরেকটি কোড চাওয়ার আগে কয়েক সেকেন্ড অপেক্ষা করুন।",
+  "auth.errNetwork": "সংযোগ নেই। আপনার ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।",
+  "auth.errRateLimited": "অনেকবার চেষ্টা করা হয়েছে। কয়েক মিনিট পর আবার চেষ্টা করুন।",
+  "auth.errWrongCodeAttempts": "কোডটি সঠিক নয়। আর {{count}}টি চেষ্টা বাকি।",
+  "auth.errWrongCode": "কোডটি সঠিক নয়। আবার চেষ্টা করুন।",
+  "auth.errExpired": "এই কোডের মেয়াদ শেষ হয়েছে। নতুন কোড চান।",
+  "auth.errTooManyAttempts": "অনেকবার ভুল কোড দেওয়া হয়েছে। নতুন কোড চান।",
+};
