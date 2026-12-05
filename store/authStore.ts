@@ -11,6 +11,21 @@ import {
   saveStoredUser,
 } from "@/utils/storage";
 
+// Temporary dev flag to bypass login while the backend auth API is disconnected.
+export const DEV_BYPASS_LOGIN = true;
+
+const DEV_USER: User = {
+  id: "local-dev-user",
+  fullName: "Citizen",
+  email: "citizen@responsebengal.local",
+  role: "citizen",
+};
+
+const DEV_TOKENS: AuthTokens = {
+  accessToken: "dev-access-token",
+  refreshToken: "dev-refresh-token",
+};
+
 interface AuthState {
   user: User | null;
   accessToken: string | null;
@@ -42,19 +57,41 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
       ]);
 
       const hasSession = Boolean(accessToken && user);
-      set({
-        user: hasSession ? user : null,
-        accessToken: hasSession ? accessToken : null,
-        refreshToken: hasSession ? refreshToken : null,
-        isAuthenticated: hasSession,
-        isHydrated: true,
-      });
-    } catch {
+      if (hasSession) {
+        set({
+          user,
+          accessToken,
+          refreshToken,
+          isAuthenticated: true,
+          isHydrated: true,
+        });
+        return;
+      }
+
+      if (DEV_BYPASS_LOGIN) {
+        set({
+          user: DEV_USER,
+          accessToken: DEV_TOKENS.accessToken,
+          refreshToken: DEV_TOKENS.refreshToken,
+          isAuthenticated: true,
+          isHydrated: true,
+        });
+        return;
+      }
+
       set({
         user: null,
         accessToken: null,
         refreshToken: null,
         isAuthenticated: false,
+        isHydrated: true,
+      });
+    } catch {
+      set({
+        user: DEV_BYPASS_LOGIN ? DEV_USER : null,
+        accessToken: DEV_BYPASS_LOGIN ? DEV_TOKENS.accessToken : null,
+        refreshToken: DEV_BYPASS_LOGIN ? DEV_TOKENS.refreshToken : null,
+        isAuthenticated: DEV_BYPASS_LOGIN,
         isHydrated: true,
       });
     }

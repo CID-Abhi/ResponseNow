@@ -1,10 +1,14 @@
 import { authBn } from "./auth.bn";
 import { commonBn } from "./common.bn";
+import { drawerBn } from "./drawer.bn";
 import type { TranslationKey } from "./en";
+import { legalBn } from "./legal.bn";
 
 export const bn: Record<TranslationKey, string> = {
   ...commonBn,
   ...authBn,
+  ...drawerBn,
+  ...legalBn,
   "auth.signInSubtitle": "সাইন ইন করতে আপনার ইমেইল দিন।",
   "auth.emailLabel": "ইমেইল ঠিকানা",
   "auth.emailPlaceholder": "name@example.com",

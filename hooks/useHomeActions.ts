@@ -12,7 +12,11 @@ export function useHomeActions() {
   };
 
   const openStations = () => {
-    router.push("/(tabs)/stations");
+    router.push("/(drawer)/stations");
+  };
+
+  const openComplaints = () => {
+    router.push("/(drawer)/complaints");
   };
 
   const callEmergency112 = async () => {
@@ -33,6 +37,7 @@ export function useHomeActions() {
     isCalling,
     openReport,
     openStations,
+    openComplaints,
     callEmergency112,
   };
 }

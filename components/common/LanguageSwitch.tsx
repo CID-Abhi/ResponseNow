@@ -30,6 +30,7 @@ export function LanguageSwitch() {
               variant="label"
               weight={active ? "bold" : "regular"}
               color={active ? colors.white : colors.navy}
+              numberOfLines={1}
             >
               {item.label}
             </Text>
@@ -43,6 +44,7 @@ export function LanguageSwitch() {
 const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
+    flexShrink: 0,
     borderRadius: radius.input,
     borderWidth: sizes.borderThin,
     borderColor: colors.border,
@@ -52,7 +54,7 @@ const styles = StyleSheet.create({
   segment: {
     minHeight: sizes.touchTarget,
     minWidth: sizes.touchTarget,
-    paddingHorizontal: spacing.md,
+    paddingHorizontal: spacing.sm,
     alignItems: "center",
     justifyContent: "center",
   },

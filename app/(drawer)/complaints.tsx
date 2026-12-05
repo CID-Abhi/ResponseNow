@@ -9,13 +9,13 @@ import {
 } from "@/components/common";
 import { Button, Screen } from "@/components/ui";
 import { colors, spacing } from "@/constants/theme";
+import { useDrawerToggle } from "@/hooks/useDrawerToggle";
 import { useMyComplaints } from "@/hooks/useMyComplaints";
 import { useT } from "@/hooks/useT";
 
-const TAB_EDGES = ["left", "right"] as const;
-
 export default function ComplaintsScreen() {
   const { t } = useT();
+  const toggleDrawer = useDrawerToggle();
   const {
     complaints,
     isLoading,
@@ -27,18 +27,24 @@ export default function ComplaintsScreen() {
     openReport,
   } = useMyComplaints();
 
-  const header = <AppHeader variant="brand" title={t("nav.complaints")} />;
+  const header = (
+    <AppHeader
+      variant="brand"
+      title={t("nav.complaints")}
+      onLogoPress={toggleDrawer}
+    />
+  );
 
   if (isLoading) {
     return (
-      <Screen header={header} edges={[...TAB_EDGES]} padded={false}>
+      <Screen header={header} padded={false}>
         <LoadingView message={t("complaints.loading")} />
       </Screen>
     );
   }
 
   return (
-    <Screen header={header} edges={[...TAB_EDGES]} padded={false}>
+    <Screen header={header} padded={false}>
       <FlatList
         data={complaints}
         keyExtractor={(item) => item.id}

@@ -11,5 +11,5 @@ export default function Index() {
     return <View style={{ flex: 1, backgroundColor: colors.navy }} />;
   }
 
-  return <Redirect href={isAuthenticated ? "/(tabs)" : "/(auth)/signin"} />;
+  return <Redirect href={isAuthenticated ? "/(drawer)" : "/(auth)/signin"} />;
 }

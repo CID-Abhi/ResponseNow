@@ -56,7 +56,7 @@ export default function ComplaintDetailScreen() {
           description={error ?? t("complaints.notFoundDesc")}
           icon="document-text-outline"
           actionLabel={t("complaints.backToList")}
-          onAction={() => router.replace("/(tabs)/complaints")}
+          onAction={() => router.replace("/(drawer)/complaints")}
         />
       </Screen>
     );
@@ -123,7 +123,7 @@ export default function ComplaintDetailScreen() {
       <Button
         title={t("complaints.backToList")}
         variant="secondary"
-        onPress={() => router.replace("/(tabs)/complaints")}
+        onPress={() => router.replace("/(drawer)/complaints")}
       />
     </Screen>
   );

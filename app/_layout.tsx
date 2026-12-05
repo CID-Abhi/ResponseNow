@@ -16,10 +16,11 @@ import { useAuthStore } from "@/store/authStore";
 void SplashScreen.preventAutoHideAsync();
 
 const AUTHENTICATED_PREFIXES = new Set([
-  "(tabs)",
+  "(drawer)",
   "sos-active",
   "report",
   "complaint",
+  "notifications",
 ]);
 const FADE_OUT_MS = 300;
 
@@ -34,12 +35,14 @@ function AuthRedirectGate({ ready }: { ready: boolean }) {
     if ((!ready && !isHydrated) || !navigationState?.key) return;
 
     const inAuthGroup = segments[0] === "(auth)";
+    const subRoute = (segments as readonly string[])[1];
+    const isPublicLegal = inAuthGroup && (subRoute === "terms" || subRoute === "privacy");
     const inAppRoute = AUTHENTICATED_PREFIXES.has(segments[0]);
 
     if (!isAuthenticated && !inAuthGroup) {
       router.replace("/(auth)/signin");
-    } else if (isAuthenticated && (inAuthGroup || !inAppRoute)) {
-      router.replace("/(tabs)");
+    } else if (isAuthenticated && !isPublicLegal && (inAuthGroup || !inAppRoute)) {
+      router.replace("/(drawer)");
     }
   }, [isAuthenticated, isHydrated, navigationState?.key, ready, router, segments]);
 

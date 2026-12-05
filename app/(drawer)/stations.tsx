@@ -9,13 +9,13 @@ import {
 } from "@/components/common";
 import { Button, Screen } from "@/components/ui";
 import { colors, spacing } from "@/constants/theme";
+import { useDrawerToggle } from "@/hooks/useDrawerToggle";
 import { useNearbyStations } from "@/hooks/useNearbyStations";
 import { useT } from "@/hooks/useT";
 
-const TAB_EDGES = ["left", "right"] as const;
-
 export default function StationsScreen() {
   const { t } = useT();
+  const toggleDrawer = useDrawerToggle();
   const {
     stations,
     isLoading,
@@ -29,11 +29,17 @@ export default function StationsScreen() {
     callEmergency112,
   } = useNearbyStations();
 
-  const header = <AppHeader variant="brand" title={t("nav.stations")} />;
+  const header = (
+    <AppHeader
+      variant="brand"
+      title={t("nav.stations")}
+      onLogoPress={toggleDrawer}
+    />
+  );
 
   if (isLoading) {
     return (
-      <Screen header={header} edges={[...TAB_EDGES]} padded={false}>
+      <Screen header={header} padded={false}>
         <LoadingView message={t("stations.loading")} />
       </Screen>
     );
@@ -41,11 +47,7 @@ export default function StationsScreen() {
 
   if (permissionDenied) {
     return (
-      <Screen
-        header={header}
-        edges={[...TAB_EDGES]}
-        contentContainerStyle={styles.fallback}
-      >
+      <Screen header={header} contentContainerStyle={styles.fallback}>
         <EmptyState
           title={t("stations.deniedTitle")}
           description={error ?? t("stations.deniedDesc")}
@@ -53,17 +55,13 @@ export default function StationsScreen() {
           actionLabel={t("common.tryAgain")}
           onAction={retry}
         />
-        <Button
-          title={t("common.call112")}
-          variant="danger"
-          onPress={callEmergency112}
-        />
+        <Button title={t("common.call112")} variant="danger" onPress={callEmergency112} />
       </Screen>
     );
   }
 
   return (
-    <Screen header={header} edges={[...TAB_EDGES]} padded={false}>
+    <Screen header={header} padded={false}>
       <FlatList
         data={stations}
         keyExtractor={(item) => item.id}

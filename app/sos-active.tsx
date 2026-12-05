@@ -58,7 +58,7 @@ export default function SosActiveScreen() {
           description={error ?? t("sos.notFoundDesc")}
           icon="warning-outline"
           actionLabel={t("common.backToHome")}
-          onAction={() => router.replace("/(tabs)")}
+          onAction={() => router.replace("/(drawer)")}
         />
         <Button title={t("common.call112")} variant="danger" onPress={callEmergency112} />
       </Screen>

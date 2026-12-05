@@ -1,9 +1,13 @@
 import { authEn } from "./auth.en";
 import { commonEn } from "./common.en";
+import { drawerEn } from "./drawer.en";
+import { legalEn } from "./legal.en";
 
 export const en = {
   ...commonEn,
   ...authEn,
+  ...drawerEn,
+  ...legalEn,
   "auth.signInSubtitle": "Enter your email to sign in.",
   "auth.emailLabel": "Email Address",
   "auth.emailPlaceholder": "name@example.com",
@@ -27,7 +31,7 @@ export const en = {
   "nav.profile": "Profile",
   "home.loading": "Loading dashboard...",
   "home.subtitle": "Quick emergency actions and local police assistance.",
-  "home.reportTitle": "Report an incident",
+  "home.reportTitle": "Report Incident",
   "home.reportDesc": "File a complaint with location details and photos.",
   "home.stationTitle": "Find nearest station",
   "home.stationDesc": "Locate nearby police stations and contact numbers.",

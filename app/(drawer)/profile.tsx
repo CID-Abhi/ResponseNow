@@ -8,11 +8,11 @@ import {
 } from "@/components/common";
 import { Badge, Button, Card, Input, Screen, Text } from "@/components/ui";
 import { colors, radius, sizes, spacing } from "@/constants/theme";
+import { useDrawerToggle } from "@/hooks/useDrawerToggle";
 import { useProfile } from "@/hooks/useProfile";
 import { useT } from "@/hooks/useT";
 import type { LanguageCode } from "@/types";
 
-const TAB_EDGES = ["left", "right"] as const;
 const LANGUAGES: { code: LanguageCode; label: string }[] = [
   { code: "en", label: "English" },
   { code: "bn", label: "বাংলা" },
@@ -20,6 +20,7 @@ const LANGUAGES: { code: LanguageCode; label: string }[] = [
 
 export default function ProfileScreen() {
   const { t } = useT();
+  const toggleDrawer = useDrawerToggle();
   const {
     user, fullName, contacts, draftName, draftPhone, language,
     nameError, contactNameError, contactPhoneError,
@@ -28,11 +29,13 @@ export default function ProfileScreen() {
     addContact, removeContact, changeLanguage, saveProfile, handleLogout,
   } = useProfile();
 
-  const header = <AppHeader variant="brand" title={t("nav.profile")} />;
+  const header = (
+    <AppHeader variant="brand" title={t("nav.profile")} onLogoPress={toggleDrawer} />
+  );
 
   if (!user) {
     return (
-      <Screen header={header} edges={[...TAB_EDGES]}>
+      <Screen header={header}>
         <EmptyState
           title={t("profile.noUserTitle")}
           description={t("profile.noUserDesc")}
@@ -43,12 +46,7 @@ export default function ProfileScreen() {
   }
 
   return (
-    <Screen
-      header={header}
-      edges={[...TAB_EDGES]}
-      scroll
-      contentContainerStyle={styles.content}
-    >
+    <Screen header={header} scroll contentContainerStyle={styles.content}>
       {apiError ? <ErrorBanner message={apiError} onRetry={saveProfile} /> : null}
       {savedNotice ? <Badge label={savedNotice} variant="success" /> : null}
 

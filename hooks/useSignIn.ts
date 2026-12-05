@@ -2,11 +2,13 @@ import * as Network from "expo-network";
 import { useRouter } from "expo-router";
 import { useRef, useState } from "react";
 import { sendOtp } from "@/services/authService";
+import { DEV_BYPASS_LOGIN, useAuthStore } from "@/store/authStore";
 import { mapAuthError } from "@/utils/authErrors";
 import { isEmailValid, normalizeEmail, validateEmail } from "@/utils/validation";
 
 export function useSignIn() {
   const router = useRouter();
+  const setSession = useAuthStore((state) => state.setSession);
   const network = Network.useNetworkState();
   const isOffline =
     network.isConnected === false || network.isInternetReachable === false;
@@ -43,6 +45,23 @@ export function useSignIn() {
 
     try {
       const normalized = normalizeEmail(email);
+      if (DEV_BYPASS_LOGIN) {
+        const localName = normalized.split("@")[0] || "Citizen";
+        await setSession(
+          {
+            id: "local-dev-user",
+            fullName: localName,
+            email: normalized,
+            role: "citizen",
+          },
+          {
+            accessToken: "dev-access-token",
+            refreshToken: "dev-refresh-token",
+          }
+        );
+        return;
+      }
+
       await sendOtp(normalized);
       router.push({
         pathname: "/(auth)/verify",

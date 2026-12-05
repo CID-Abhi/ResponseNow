@@ -83,7 +83,7 @@ export function useActiveSos(sosId: string, initialSosRaw?: string) {
       await sosService.close(sosId, reason);
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       stopWatching();
-      router.replace("/(tabs)");
+      router.replace("/(drawer)");
     } catch (err) {
       setError(err instanceof Error ? err.message : t("err.generic"));
     } finally {
